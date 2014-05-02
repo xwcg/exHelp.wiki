@@ -28,3 +28,8 @@ Unsubscribes all subscribed functions from event _name_
 
 - x.trigger(**string** _name_, [**array** _e_ = [], [**boolean** _clearAfter_ = false, [**boolean** _immediate_ = false]]])
 Triggers event _name_ [and passes array _e_ as arguments to the callback function [and if _clearAfter_ is **true**, all subscribers will be cleared from the event after triggering [and if _immediate_ is set to **true** the event will be executed immediately instead of being deferred  ]]]
+
+# Deferring Functions
+
+- x.defer(**function** _e_, [**object** _context_ = undefined, [**array** _args_ = [], [**int** _time_ = 1]]])
+Defer function _e_, so it is executed at the end of the execution stack (i.e. next time there is some free idle time) [and passes _context_ to function call [and with arguments _args_ [ and after _time_ miliseconds]]]
