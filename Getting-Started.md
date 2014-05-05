@@ -49,3 +49,35 @@ Or we can hook it on all running instances, as well as equip all future instance
 and then you can simply call
 
     app.times(2, 4); // = 8
+
+# Best practice
+
+In my opinion (or at least, this is how I do it) put all your functions inside your exHelp instance, this will make everything neat and organized, you can even add your own "subclasses" to keep everything categorized.
+
+Some examples:
+
+    var o = {
+        custom: {
+            myFnc1: function(e)
+            {
+                return e * e;
+            },
+            myFnc2: function(e)
+            {
+                // You can use this.
+                return this.myFnc1(e) * e;
+            },
+            myFnc3: function(e)
+            {
+                // Or you can use your exHelp instance, if you have set it up as a global variable
+                return app.custom.myFnc2(e) * e;
+            }
+        }
+    };
+    app.extend(o);
+
+now you can easily access you new functions via:
+
+    app.custom.myFnc1(2);
+    app.custom.myFnc2(4);
+    app.custom.myFnc3(8);
