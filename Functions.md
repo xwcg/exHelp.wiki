@@ -1,4 +1,4 @@
-This documentation assumes that you have exposed a new exHelp to the global variable "x".
+This documentation assumes that you have exposed a exHelp to the global variable "x" for convenience. Without having done so, simply replace "x" with "exHelp" which is exposed by default.
 
 # Adding your own functions
 
